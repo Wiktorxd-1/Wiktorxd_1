@@ -862,6 +862,69 @@ process.on('unhandledRejection', (reason, promise) => {
     console.error('UNHANDLED PROMISE REJECTION:', reason, promise);
 });
 
+function getSnowflakeTimestamp(snowflake) {
+    try {
+        return Number((BigInt(snowflake) >> 22n) + 1420070400000n);
+    } catch {
+        return 0;
+    }
+}
+
+async function resolveStartingId(selfbotClient, channelId, filePath, channelIndex) {
+    let resolvedId = null;
+    try {
+        const raw = await fs.promises.readFile(filePath, 'utf8');
+        const trimmed = (raw || '').trim();
+        if (/^\d+$/.test(trimmed)) {
+            resolvedId = trimmed;
+        }
+    } catch (e) {
+        if (e.code !== 'ENOENT') console.error(`[Startup] Error reading ${filePath}:`, e);
+    }
+
+    if (channelIndex === 1) {
+        try {
+            const [rows] = await pool.query("SELECT id FROM secrets WHERE id REGEXP '^[0-9]+$' ORDER BY timestamp DESC LIMIT 1");
+            if (rows.length > 0 && rows[0]?.id && /^\d+$/.test(rows[0].id)) {
+                const dbId = rows[0].id;
+                if (!resolvedId || BigInt(dbId) > BigInt(resolvedId)) {
+                    resolvedId = dbId;
+                }
+            }
+        } catch (e) {
+            console.error('[Secrets] Error querying latest secret ID from database:', e.message);
+        }
+    }
+
+    const now = Date.now();
+    const maxAgeMs = 3 * 24 * 60 * 60 * 1000;
+    if (resolvedId) {
+        const ts = getSnowflakeTimestamp(resolvedId);
+        if (now - ts > maxAgeMs) {
+            console.warn(`[Secrets] Stored ID ${resolvedId} for channel ${channelId} is older than 3 days. Fetching latest message to avoid scanning from scratch.`);
+            resolvedId = null;
+        }
+    }
+
+    if (!resolvedId) {
+        try {
+            const channel = await selfbotClient.channels.fetch(channelId);
+            if (channel) {
+                const recent = await channel.messages.fetch({ limit: 1 });
+                const first = recent.first();
+                if (first) {
+                    resolvedId = first.id;
+                    console.log(`[Secrets] Initialized starting ID for channel ${channelId} from latest message: ${resolvedId}`);
+                }
+            }
+        } catch (e) {
+            console.error(`[Secrets] Failed to fetch latest message for channel ${channelId}:`, e.message);
+        }
+    }
+
+    return resolvedId;
+}
+
 async function startSecretsWatcher(discordClient) {
     if (secretsWatcherStarted) return;
     secretsWatcherStarted = true;
@@ -899,30 +962,13 @@ async function startSecretsWatcher(discordClient) {
 
     async function initSelfbotSecrets() {
         console.log('[Secrets] Selfbot is ready. Starting catch-up process...');
-        
-        let afterId = '895843630881849394';
-        try {
-            const lastIdFromFile = await fs.promises.readFile(LastIdPath, 'utf8');
-            if (/^\d+$/.test(lastIdFromFile)) {
-                afterId = lastIdFromFile.trim();
-            }
-        } catch (e) {
-            if (e.code !== 'ENOENT') console.error(`[Startup] Error reading ${LastIdPath}:`, e);
-        }
 
-        let afterId2 = '1453167036032094242';
-        try {
-            const lastId2FromFile = await fs.promises.readFile(last_id_2, 'utf8');
-            if (/^\d+$/.test(lastId2FromFile)) {
-                afterId2 = lastId2FromFile.trim();
-            }
-        } catch (e) {
-            if (e.code !== 'ENOENT') console.error(`[Startup] Error reading ${last_id_2}:`, e);
-        }
+        const afterId = await resolveStartingId(selfbot, '791552625866833960', LastIdPath, 1);
+        const afterId2 = await resolveStartingId(selfbot, '1453166507331944600', last_id_2, 2);
 
         try {
-            await catchUpChannel(selfbot, discordClient, '791552625866833960', afterId, 1);
-            await catchUpChannel(selfbot, discordClient, '1453166507331944600', afterId2, 2);
+            if (afterId) await catchUpChannel(selfbot, discordClient, '791552625866833960', afterId, 1);
+            if (afterId2) await catchUpChannel(selfbot, discordClient, '1453166507331944600', afterId2, 2);
         } catch (err) {
             console.error('[Secrets] Catch-up failed:', err);
         }

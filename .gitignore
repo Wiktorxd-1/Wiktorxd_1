@@ -151,3 +151,7 @@ progress.txt
 test_*.js
 *.test.js
 temp_*.js
+
+Data/last_processed_id.txt
+Data/last_processed_id_2.txt
+
