@@ -1767,7 +1767,8 @@ async function downloadFromCDN(urls, isAudio, state, metadata, interaction, temp
         const currentIdx = idx;
         const dlUrl = urls[currentIdx];
         promises.push((async () => {
-            let ext = isAudio ? (state.format || 'mp3') : (getExt(metadata.fileName || dlUrl) || 'mp4');
+            const audioFormat = ['mp3', 'ogg', 'wav', 'opus', 'm4a'].includes(state.format) ? state.format : 'mp3';
+            let ext = isAudio ? audioFormat : (getExt(metadata.fileName || dlUrl) || 'mp4');
             const res = await axios({ url: dlUrl, method: 'GET', responseType: 'arraybuffer', timeout: 60000, headers: { 'User-Agent': UA_BROWSER } });
             if (res.status < 200 || res.status >= 300) throw new Error(`CDN returned ${res.status}`);
 
@@ -1777,26 +1778,24 @@ async function downloadFromCDN(urls, isAudio, state, metadata, interaction, temp
             fs.writeFileSync(tempFilePath, buffer);
 
             if (isAudio) {
-                const origExt = (getExt(metadata.fileName || dlUrl) || '').toLowerCase();
-                if (VIDEO_EXTS.has(origExt) || origExt === 'mp4' || origExt === 'webm' || origExt === 'mov') {
-                    const audioFilename = urls.length > 1 ? `${safeTitle}_${currentIdx + 1}.mp3` : `${safeTitle}.mp3`;
-                    const audioPath = path.join(tempDir, `temp_${Date.now()}_${currentIdx}_${audioFilename}`);
-                    try {
-                        const safeBitrate = parseInt(state.audioBitrate, 10) || 160;
-                        execFileSync('ffmpeg', [
-                            '-y',
-                            '-threads', '2',
-                            '-i', tempFilePath,
-                            '-vn',
-                            '-c:a', 'libmp3lame',
-                            '-b:a', `${safeBitrate}k`,
-                            audioPath
-                        ], { timeout: 60000, stdio: 'ignore' });
-                        tryUnlink(tempFilePath);
-                        return { path: audioPath, name: audioFilename };
-                    } catch { }
+                const audioFilename = urls.length > 1 ? `${safeTitle}_${currentIdx + 1}.${audioFormat}` : `${safeTitle}.${audioFormat}`;
+                const audioPath = path.join(tempDir, `temp_${Date.now()}_${currentIdx}_${audioFilename}`);
+                try {
+                    const safeBitrate = parseInt(state.audioBitrate, 10) || 160;
+                    execFileSync('ffmpeg', [
+                        '-y',
+                        '-threads', '2',
+                        '-i', tempFilePath,
+                        '-vn',
+                        '-c:a', audioFormat === 'opus' ? 'libopus' : (audioFormat === 'ogg' ? 'libvorbis' : 'libmp3lame'),
+                        '-b:a', `${safeBitrate}k`,
+                        audioPath
+                    ], { timeout: 60000, stdio: 'ignore' });
+                    tryUnlink(tempFilePath);
+                    return { path: audioPath, name: audioFilename };
+                } catch {
+                    return { path: tempFilePath, name: audioFilename };
                 }
-                return { path: tempFilePath, name: finalFilename };
             }
 
             if (!isAudio && (state.type === 'image' || state.type === 'slideshow')) {
@@ -1823,7 +1822,8 @@ async function downloadFromPicker(pickerItems, audioUrl, isAudio, state, tempDir
         const currentIdx = idx;
         const item = items[currentIdx];
         promises.push((async () => {
-            let ext = getExt(item.url) || (item.type === 'audio' ? 'mp3' : 'mp4');
+            const audioFormat = ['mp3', 'ogg', 'wav', 'opus', 'm4a'].includes(state.format) ? state.format : 'mp3';
+            let ext = isAudio ? audioFormat : (getExt(item.url) || (item.type === 'audio' ? audioFormat : 'mp4'));
             const res = await axios({ url: item.url, method: 'GET', responseType: 'arraybuffer', timeout: 60000, headers: { 'User-Agent': UA_BROWSER } });
             if (res.status < 200 || res.status >= 300) throw new Error(`Picker returned ${res.status}`);
 
@@ -1835,7 +1835,24 @@ async function downloadFromPicker(pickerItems, audioUrl, isAudio, state, tempDir
             if (!isAudio) {
                 return await processSlideFile(buffer, tempFilePath, ext, false, state, currentIdx, items.length, `slide`, tempDir);
             } else {
-                return { path: tempFilePath, name: finalFilename };
+                const audioFilename = `audio.${audioFormat}`;
+                const audioPath = path.join(tempDir, `temp_${Date.now()}_${currentIdx}_${audioFilename}`);
+                try {
+                    const safeBitrate = parseInt(state.audioBitrate, 10) || 160;
+                    execFileSync('ffmpeg', [
+                        '-y',
+                        '-threads', '2',
+                        '-i', tempFilePath,
+                        '-vn',
+                        '-c:a', audioFormat === 'opus' ? 'libopus' : (audioFormat === 'ogg' ? 'libvorbis' : 'libmp3lame'),
+                        '-b:a', `${safeBitrate}k`,
+                        audioPath
+                    ], { timeout: 60000, stdio: 'ignore' });
+                    tryUnlink(tempFilePath);
+                    return { path: audioPath, name: audioFilename };
+                } catch {
+                    return { path: tempFilePath, name: audioFilename };
+                }
             }
         })());
     }
@@ -1973,7 +1990,22 @@ module.exports = {
             const stateMap = {
                 dl_to_advanced: () => { state.view = 'advanced'; },
                 dl_to_basic: () => { state.view = 'basic'; },
-                dl_type: () => { state.type = i.values[0]; },
+                dl_type: () => {
+                    state.type = i.values[0];
+                    if (state.type === 'audio') {
+                        if (!['mp3', 'ogg', 'wav', 'opus', 'best', 'm4a'].includes(state.format)) {
+                            state.format = 'mp3';
+                        }
+                    } else if (state.type === 'image' || state.type === 'slideshow') {
+                        if (!['png', 'jpg', 'webp'].includes(state.format)) {
+                            state.format = 'png';
+                        }
+                    } else {
+                        if (!['mp4', 'webm', 'mkv', 'auto'].includes(state.format)) {
+                            state.format = 'mp4';
+                        }
+                    }
+                },
                 dl_quality: () => { state.quality = i.values[0]; },
                 dl_codec: () => { state.codec = i.values[0]; },
                 dl_filename: () => { state.filename = i.values[0]; },
@@ -2004,6 +2036,9 @@ module.exports = {
 
             try {
             const isAudio = state.type === 'audio';
+            if (isAudio && !['mp3', 'ogg', 'wav', 'opus', 'best', 'm4a'].includes(state.format)) {
+                state.format = 'mp3';
+            }
             const tempDir = path.join(__dirname, '../Data');
             ensureTempDir(tempDir);
 
@@ -2282,9 +2317,36 @@ module.exports = {
                             tryUnlink(tempFilePath);
                             tempFilePath = processedPath;
                         } else if (state.type === 'audio') {
-                            const audioPath = path.join(tempDir, `temp_${Date.now()}_${finalFilename}`);
-                            fs.renameSync(tempFilePath, audioPath);
-                            tempFilePath = audioPath;
+                            const audioFormat = ['mp3', 'ogg', 'wav', 'opus', 'm4a'].includes(state.format) ? state.format : 'mp3';
+                            const baseName = finalFilename.lastIndexOf('.') !== -1 ? finalFilename.substring(0, finalFilename.lastIndexOf('.')) : finalFilename;
+                            const targetAudioName = `${baseName}.${audioFormat}`;
+                            const audioPath = path.join(tempDir, `temp_${Date.now()}_${targetAudioName}`);
+                            const currentExt = (getExt(finalFilename) || '').toLowerCase();
+                            if (VIDEO_EXTS.has(currentExt) || currentExt === 'mp4' || currentExt === 'webm' || currentExt === 'mov' || currentExt === '') {
+                                try {
+                                    const safeBitrate = parseInt(state.audioBitrate, 10) || 160;
+                                    execFileSync('ffmpeg', [
+                                        '-y',
+                                        '-threads', '2',
+                                        '-i', tempFilePath,
+                                        '-vn',
+                                        '-c:a', audioFormat === 'opus' ? 'libopus' : (audioFormat === 'ogg' ? 'libvorbis' : 'libmp3lame'),
+                                        '-b:a', `${safeBitrate}k`,
+                                        audioPath
+                                    ], { timeout: 60000, stdio: 'ignore' });
+                                    tryUnlink(tempFilePath);
+                                    tempFilePath = audioPath;
+                                    finalFilename = targetAudioName;
+                                } catch {
+                                    fs.renameSync(tempFilePath, audioPath);
+                                    tempFilePath = audioPath;
+                                    finalFilename = targetAudioName;
+                                }
+                            } else {
+                                fs.renameSync(tempFilePath, audioPath);
+                                tempFilePath = audioPath;
+                                finalFilename = targetAudioName;
+                            }
                         } else {
                             const opt = await ensureEmbeddableVideo(tempFilePath, finalFilename, tempDir);
                             tempFilePath = opt.path;
