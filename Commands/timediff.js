@@ -14,6 +14,7 @@ function formatTimeDiff(ms) {
     const absMs = Math.abs(ms);
     const sign = ms < 0 ? '-' : '';
 
+    const milliseconds = absMs % 1000;
     const seconds = Math.floor(absMs / 1000) % 60;
     const minutes = Math.floor(absMs / (1000 * 60)) % 60;
     const hours = Math.floor(absMs / (1000 * 60 * 60)) % 24;
@@ -34,7 +35,14 @@ function formatTimeDiff(ms) {
     pushUnit(hours, 'hour');
     pushUnit(minutes, 'minute');
 
-    if (seconds || parts.length === 0) {
+    if (absMs < 30000) {
+        if (seconds > 0) {
+            parts.push(`${seconds} ${seconds === 1 ? 'second' : 'seconds'}`);
+        }
+        if (milliseconds > 0 || parts.length === 0) {
+            parts.push(`${milliseconds} ${milliseconds === 1 ? 'millisecond' : 'milliseconds'}`);
+        }
+    } else if (seconds || parts.length === 0) {
         parts.push(`${seconds} ${seconds === 1 ? 'second' : 'seconds'}`);
     }
 

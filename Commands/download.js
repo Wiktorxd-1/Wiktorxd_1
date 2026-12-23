@@ -1051,7 +1051,7 @@ async function fetchMetadata(url) {
                     if (post.title) title = post.title.slice(0, 256);
                     if (post.author) creator = `u/${post.author}`;
                     if (post.thumbnail && post.thumbnail.startsWith('http')) thumbnailUrl = post.thumbnail;
-                    
+
                     if (post.is_video && post.media?.reddit_video?.duration) {
                         durationSeconds = post.media.reddit_video.duration;
                         duration = formatDuration(durationSeconds);
@@ -1290,7 +1290,7 @@ async function fetchMetadata(url) {
                 }
                 pinUrl = currentUrl;
             }
-            
+
             const pinIdMatch = pinUrl.match(/pinterest\.com\/(?:amp\/)?pin\/(\d+)/);
             let pinId = pinIdMatch ? pinIdMatch[1] : null;
             if (pinId) {
@@ -1632,10 +1632,10 @@ function getSafeVideoQuality(quality, maxQuality) {
     const allowed = ["max", "4320", "2160", "1440", "1080", "720", "480", "360", "240", "144"];
     let target = quality === 'max' ? String(maxQuality || 1080) : quality;
     if (allowed.includes(target)) return target;
-    
+
     const targetNum = parseInt(target, 10);
     if (isNaN(targetNum)) return "1080";
-    
+
     const numericAllowed = [4320, 2160, 1440, 1080, 720, 480, 360, 240, 144];
     for (const res of numericAllowed) {
         if (targetNum >= res) {
@@ -1652,7 +1652,7 @@ function buildCobaltPayload(url, state, maxQuality) {
         url,
         filenameStyle: state.filename,
     };
-    
+
     if (isAudio) {
         payload.downloadMode = 'audio';
         payload.audioBitrate = state.audioBitrate;
@@ -1951,9 +1951,9 @@ module.exports = {
             option.setName('url').setDescription('Link to video to download').setRequired(true)),
 
     async execute(interaction) {
-        await interaction.reply({ 
-            content: 'Processing... <a:loading:1524146146937667784>', 
-            flags: 0 
+        await interaction.reply({
+            content: 'Processing... <a:loading:1524146146937667784>',
+            flags: 0
         });
 
         let url = interaction.options.getString('url');
@@ -1973,9 +1973,9 @@ module.exports = {
             view: 'basic'
         };
 
-        const replyMsg = await interaction.editReply({ 
-            content: '', 
-            embeds: [buildEmbed(metadata, state)], 
+        const replyMsg = await interaction.editReply({
+            content: '',
+            embeds: [buildEmbed(metadata, state)],
             components: getComponents(state, metadata.maxQuality, metadata.duration)
         });
         const collector = replyMsg.createMessageComponentCollector({ time: 300_000 });
@@ -2015,8 +2015,8 @@ module.exports = {
 
             if (stateMap[i.customId]) {
                 stateMap[i.customId]();
-                await i.update({ 
-                    embeds: [buildEmbed(metadata, state)], 
+                await i.update({
+                    embeds: [buildEmbed(metadata, state)],
                     components: getComponents(state, metadata.maxQuality, metadata.duration)
                 });
                 return;
@@ -2047,7 +2047,7 @@ module.exports = {
                 const spotdlPath = '/home/container/.local/bin/spotdl';
                 const util = require('util');
                 const execFileAsync = util.promisify(execFile);
-                
+
                 if (!fs.existsSync(spotdlPath)) {
                     await interaction.editReply({ content: 'Installing required dependencies (this will take a moment)... <a:loading:1524146146937667784>', embeds: [], components: [] });
                     try {
@@ -2078,16 +2078,30 @@ module.exports = {
                         '--audio', 'youtube-music', 'youtube',
                         '--threads', '2',
                         '--dont-filter-results',
-                        '--max-retries', '1',
+                        '--max-retries', '3',
                         '--overwrite', 'force',
-                        '--log-level', 'ERROR'
+                        '--log-level', 'INFO'
                     ];
-                    await execFileAsync(spotdlPath, spotdlArgs, { timeout: 180000 });
-                    const audioFiles = fs.readdirSync(spotifyTrackDir).filter(f => f.endsWith(`.${format}`) || f.endsWith('.mp3') || f.endsWith('.m4a') || f.endsWith('.opus'));
-                    if (!audioFiles.length) throw new Error('spotdl finished but no audio file found in output directory');
-                    audioFiles.sort((a, b) => fs.statSync(path.join(spotifyTrackDir, b)).mtimeMs - fs.statSync(path.join(spotifyTrackDir, a)).mtimeMs);
-                    const audioFile = audioFiles[0];
-                    const audioPath = path.join(spotifyTrackDir, audioFile);
+                    const { stdout: spotStdout, stderr: spotStderr } = await execFileAsync(spotdlPath, spotdlArgs, { timeout: 180000 });
+                    const findAudioFiles = (dir) => {
+                        let found = [];
+                        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                            const full = path.join(dir, entry.name);
+                            if (entry.isDirectory()) found = found.concat(findAudioFiles(full));
+                            else if (/\.(mp3|m4a|opus|ogg|flac|wav)$/i.test(entry.name)) found.push(full);
+                        }
+                        return found;
+                    };
+                    const audioPaths = findAudioFiles(spotifyTrackDir);
+                    if (!audioPaths.length) {
+                        const outDetail = `${spotStderr || ''}
+${spotStdout || ''}`.trim().split(/\r?\n/).filter(Boolean).slice(-4).join(' | ');
+                        console.error('[spotdl] no audio file produced:', { url: metadata.spotifyUrl, stdout: spotStdout, stderr: spotStderr });
+                        throw new Error(outDetail ? `spotdl produced no audio (${outDetail.slice(0, 300)})` : 'spotdl finished but no audio file found in output directory');
+                    }
+                    audioPaths.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+                    const audioPath = audioPaths[0];
+                    const audioFile = path.basename(audioPath);
                     await interaction.editReply({
                         content: `📄 \`${audioFile}\``,
                         embeds: [],
@@ -2209,7 +2223,7 @@ module.exports = {
                         let lastStep = -1;
                         let lastEditTime = 0;
                         const estimatedTotal = estimateFileSize(metadata.durationSeconds, state, url) || 100 * 1024 * 1024;
-                        
+
                         await new Promise(resolve => setTimeout(resolve, 800));
 
                         const res = await axios({
@@ -2398,7 +2412,7 @@ module.exports = {
 
                 } catch (e) {
                     console.error(`Cobalt attempt ${attempt} failed:`, e.message);
-                    
+
                     if (tempFilePath && fs.existsSync(tempFilePath)) {
                         tryUnlink(tempFilePath);
                     }
