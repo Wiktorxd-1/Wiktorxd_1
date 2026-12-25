@@ -28,7 +28,7 @@ function resolveApiUrl(apiUrl) {
         const url = new URL(trimmed);
         if (['http:', 'https:'].includes(url.protocol)) return url.toString();
     } catch {
-        
+
     }
 
     const exists = fs.existsSync(trimmed);

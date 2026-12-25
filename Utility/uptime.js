@@ -1,4 +1,3 @@
-
 function formatUptime(uptimeMilliseconds) {
     let seconds = Math.floor(uptimeMilliseconds / 1000);
     const periods = [
@@ -26,7 +25,6 @@ function formatUptime(uptimeMilliseconds) {
     }
     return strings.length > 0 ? strings.join(', ') : '0 seconds';
 }
-
 
 function startUptimeUpdater(client, getStartTime) {
     async function updateLoop() {

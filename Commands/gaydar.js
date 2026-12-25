@@ -74,7 +74,6 @@ module.exports = {
 
     let acquiredTarget = null;
 
-
     const secretMatch = typeof targetInput === "string"
       ? targetInput.trim().match(/^\s*(?:(?:<@!?(\d+)>|(\d+))\s*)?(={2,3})\s*(.+?)\s*$/i)
       : null;
@@ -87,7 +86,6 @@ module.exports = {
         data.date = today;
         data.entries = {};
       }
-
 
       if (secretMatch) {
         const id = secretMatch[1] || secretMatch[2];
@@ -152,7 +150,6 @@ module.exports = {
         }
       }
 
-
       let targetUser = null;
       if (!targetInput) {
         targetUser = interaction.user;
@@ -171,7 +168,6 @@ module.exports = {
           targetUser = interaction.user;
         }
       }
-
 
       const lockKey = String(targetUser.id);
       if (runningTargets.has(lockKey)) {

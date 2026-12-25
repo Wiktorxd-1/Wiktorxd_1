@@ -154,4 +154,10 @@ temp_*.js
 
 Data/last_processed_id.txt
 Data/last_processed_id_2.txt
-
+.config/
+.local/
+Data/*.mp4
+Data/search_quota.json
+Data/secrets_backup.ndjson
+Data/whitelist_log.*
+*.bak_*

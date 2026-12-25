@@ -5,16 +5,14 @@ const { SlashCommandBuilder } = require('discord.js');
 module.exports = {
 
     data: new SlashCommandBuilder()
-        .setName('restart') 
+        .setName('restart')
         .setDescription('Restarts the bot!')
         .setIntegrationTypes([0, 1])
         .setContexts([0, 1, 2]),
 
-
     async execute(interaction) {
 
         const BotOwnerId = process.env.BOT_OWNER_ID;
-
 
         if (interaction.user.id !== BotOwnerId) {
             return interaction.reply({
@@ -27,7 +25,7 @@ module.exports = {
             await interaction.reply('Restarting...');
             console.log('Restarting...');
 
-            const scriptPath = path.resolve(__dirname, '..', 'index.js'); 
+            const scriptPath = path.resolve(__dirname, '..', 'index.js');
 
             const child = spawn(process.argv[0], [scriptPath], {
                 detached: true,

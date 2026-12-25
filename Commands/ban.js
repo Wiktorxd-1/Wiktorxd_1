@@ -49,7 +49,6 @@ async function resolveUser(input, interaction) {
     return member || null;
 }
 
-
 function isMod(interaction) {
     if (!interaction.guild) return false;
     if (interaction.member.permissions.has(PermissionFlagsBits.Administrator)) return true;
@@ -95,7 +94,6 @@ module.exports = {
         let member = null;
         try { member = await interaction.guild.members.fetch(targetUser.id); } catch { member = null; }
 
-        
         const bannedUsers = await interaction.guild.bans.fetch().catch(() => new Map());
         const alreadyBanned = Array.from(bannedUsers.values()).find(ban => ban.user.id === targetUser.id);
         if (alreadyBanned) {
@@ -122,7 +120,7 @@ module.exports = {
             });
         }
         try {
-            
+
             if (member) {
                 if (!member.bannable) {
                     return interaction.reply({ content: "I do not have sufficient permissions to ban this member.", flags: 64 });

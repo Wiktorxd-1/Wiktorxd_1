@@ -124,7 +124,7 @@ async function checkBgsiUpdates(discordClient = null) {
     await writeLastBgsiUpdateTime(newUpdateTime);
 
     const now = Date.now();
-    if (Math.abs(now - newUpdateTime.getTime()) > 5 * 60 * 1000) { 
+    if (Math.abs(now - newUpdateTime.getTime()) > 5 * 60 * 1000) {
         return null;
     }
 
@@ -171,7 +171,7 @@ async function checkForChanges(discordClient = null) {
     }
     const oldList = await loadJsonFile("last_event_data.json");
     const blacklist = await loadJsonFile("event_blacklist.json");
-    
+
     if (oldList.length === 0) {
         await saveJsonFile("last_event_data.json", currentApiData);
         return;
@@ -255,7 +255,7 @@ async function checkForChanges(discordClient = null) {
             missingEventsCount.delete(eid);
         }
     }
-    
+
     for (const eid of missingEventsCount.keys()) {
         if (!oldMap.has(eid)) {
             missingEventsCount.delete(eid);

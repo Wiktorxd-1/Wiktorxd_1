@@ -2,15 +2,15 @@ const axios = require('axios');
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
-const { 
-    SlashCommandBuilder, 
-    ActionRowBuilder, 
-    ButtonBuilder, 
-    ButtonStyle, 
-    EmbedBuilder, 
-    UserSelectMenuBuilder, 
-    RoleSelectMenuBuilder, 
-    ComponentType 
+const {
+    SlashCommandBuilder,
+    ActionRowBuilder,
+    ButtonBuilder,
+    ButtonStyle,
+    EmbedBuilder,
+    UserSelectMenuBuilder,
+    RoleSelectMenuBuilder,
+    ComponentType
 } = require('discord.js');
 
 const ROVER_API_KEY = process.env.ROVER_API_KEY;
@@ -92,7 +92,7 @@ module.exports = {
         .setDescription('Link your Discord ID to your hatches in the database')
         .setIntegrationTypes([0])
         .setContexts([0]),
-    
+
     async execute(interaction) {
         if (interaction.user.id !== ADMIN_ID) {
             await interaction.deferReply({ ephemeral: true });
@@ -144,7 +144,7 @@ module.exports = {
                     new UserSelectMenuBuilder().setCustomId('select_user').setPlaceholder('Select a user')
                 );
                 const userReply = await i.editReply({ content: 'Select a user to fix:', embeds: [], components: [userSelectRow] });
-                
+
                 const selectMenuCollector = userReply.createMessageComponentCollector({
                     componentType: ComponentType.UserSelect,
                     filter,
@@ -182,10 +182,10 @@ module.exports = {
                     await selectInteraction.deferUpdate();
                     const targetRole = selectInteraction.roles.first();
                     await selectInteraction.editReply({ content: `Starting update for role **${targetRole.name}**...`, components: [] });
-                    
+
                     const roleMembers = await interaction.guild.members.fetch();
                     const members = Array.from(roleMembers.filter(m => m.roles.cache.has(targetRole.id)).values());
-                    
+
                     if (members.length === 0) {
                         return selectInteraction.editReply({ content: 'No members found for that role.' });
                     }

@@ -33,8 +33,8 @@ async function resolveBannedUser(input, interaction) {
 
     try {
         const bans = await interaction.guild.bans.fetch();
-        const banEntry = bans.find(b => 
-            b.user.username.toLowerCase() === input.toLowerCase() || 
+        const banEntry = bans.find(b =>
+            b.user.username.toLowerCase() === input.toLowerCase() ||
             b.user.tag.toLowerCase() === input.toLowerCase()
         );
         if (banEntry) return banEntry.user;
@@ -109,7 +109,6 @@ module.exports = {
                 time: new Date().toISOString()
             });
 
-
             try {
                 const settingsPath = path.join(__dirname, '../Data/server_settings.json');
                 const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
@@ -146,4 +145,3 @@ module.exports = {
         }
     }
 };
-

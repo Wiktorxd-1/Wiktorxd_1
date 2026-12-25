@@ -5,9 +5,8 @@ const {
     saveReminders,
     formatTimeDifference,
     startReminderChecker,
-    buildReminderEmbed 
+    buildReminderEmbed
 } = require('../Utility/reminders');
-
 
 function parseTime(str) {
     if (!str) return undefined;
@@ -51,7 +50,6 @@ function filterPings(str) {
         .replace(/@here/gi, '[here]')
         .replace(/<@&\d+>/g, '[role]');
 }
-
 
 async function handleRemindCommand(interactionOrMessage, client, timeString, reminderText, attachment) {
     const userId = interactionOrMessage.author ? interactionOrMessage.author.id : interactionOrMessage.user.id;
@@ -100,7 +98,6 @@ async function handleRemindCommand(interactionOrMessage, client, timeString, rem
     }
 }
 
-
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('remindme')
@@ -146,7 +143,7 @@ module.exports = {
             if (message.attachments.size > 0) {
                 attachment = message.attachments.first();
             }
-            
+
             try {
                 await handleRemindCommand(message, client, timeString, reminderText, attachment);
             } catch (err) {

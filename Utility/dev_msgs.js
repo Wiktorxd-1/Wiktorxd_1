@@ -3,7 +3,6 @@ const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
 
-
 const devs = [
     '248462746717388802',
     '1092270202953142352',
@@ -34,7 +33,6 @@ const IgnoredChannels = [
     '558467995299741696', '789580541845962783', '1046506754747404398', '1199439681293656226',
     '1373637048119988294'
 ];
-
 
 let processedCache = null;
 
@@ -93,7 +91,6 @@ function formatAndSplitDevMessage({ username, tag, content, imageUrl, messageUrl
         msg = msg.slice(splitAt);
     }
     if (msg.length > 0) chunks.push(msg);
-
 
     if (chunks.length > 1) {
         return chunks.map((chunk, i) => `**Part ${i + 1}/${chunks.length}**\n${chunk}`);
@@ -189,7 +186,7 @@ async function catchUpDevMessages(client) {
             try {
                 const messages = await channel.messages.fetch({ limit: 30 }).catch(() => new Map());
                 const msgList = [...messages.values()];
-                
+
                 let processed = loadProcessedMessages();
                 const messageIds = msgList.map(m => m.id);
                 let overallChanged = false;

@@ -16,8 +16,8 @@ module.exports = {
 
         try {
             const members = await interaction.guild.members.fetch();
-            const targetMember = members.find(m => 
-                m.id === '697047593334603837' || 
+            const targetMember = members.find(m =>
+                m.id === '697047593334603837' ||
                 m.user.username.toLowerCase().includes('schiedam') ||
                 m.user.username.toLowerCase().includes('wiktor')
             );

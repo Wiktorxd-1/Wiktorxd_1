@@ -87,7 +87,6 @@ module.exports = {
                 ]
             });
 
-
             logAction({
                 commandName: 'unmute',
                 status: 'success',
@@ -97,7 +96,6 @@ module.exports = {
                 guild: interaction.guildId,
                 time: new Date().toISOString()
             });
-
 
             try {
                 const settingsPath = path.join(__dirname, '../Data/server_settings.json');

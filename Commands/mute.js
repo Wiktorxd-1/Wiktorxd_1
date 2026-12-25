@@ -57,7 +57,6 @@ async function resolveUser(input, interaction) {
     return member || null;
 }
 
-
 function isMod(interaction) {
     if (!interaction.guild) return false;
     if (interaction.member.permissions.has(PermissionFlagsBits.Administrator)) return true;
@@ -124,7 +123,6 @@ module.exports = {
                 ]
             });
 
-
             logAction({
                 commandName: 'mute',
                 status: 'success',
@@ -135,7 +133,6 @@ module.exports = {
                 guild: interaction.guildId,
                 time: new Date().toISOString()
             });
-
 
             try {
                 const settingsPath = path.join(__dirname, '../Data/server_settings.json');

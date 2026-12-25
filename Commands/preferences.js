@@ -3,7 +3,6 @@ const preference = require('../Utility/Hatches/preference');
 
 const ClientId = process.env.DISCORD_CLIENT_ID || process.env.CLIENT_ID || '';
 
-
 async function trySendDmTest(user, channel, interaction) {
     const embed = new EmbedBuilder()
         .setTitle('Test message')
@@ -181,7 +180,6 @@ module.exports = {
                     }
                     return;
                 }
-
 
                 const chosenType = fmt.customId === 'fmt_bgs' ? 1 : 2;
                 if (choice === 'dm') {

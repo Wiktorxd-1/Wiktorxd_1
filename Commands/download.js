@@ -12,6 +12,23 @@ const axios = require('axios');
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
+function decodeHtmlEntities(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
+            try { return String.fromCodePoint(parseInt(hex, 16)); } catch { return _; }
+        })
+        .replace(/&#([0-9]+);/g, (_, dec) => {
+            try { return String.fromCodePoint(parseInt(dec, 10)); } catch { return _; }
+        })
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&');
+}
+
 const cheerio = require('cheerio');
 const { execSync, execFileSync, execFile } = require('child_process');
 const util = require('util');
@@ -670,7 +687,7 @@ async function fetchInstagramMetadata(url) {
         const ogImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] || null;
         const authorMeta = html.match(/<meta name="author" content="([^"]+)"/)?.[1] || '';
         if (ogTitle || ogDesc) {
-            const rawTitle = (ogTitle || ogDesc).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").slice(0, 256);
+            const rawTitle = Array.from(decodeHtmlEntities(ogTitle || ogDesc)).slice(0, 256).join('');
             let mediaType = 'video';
             if (html.includes('"media_type":1') || html.includes('instapp:photo') || html.includes('ImageObject')) mediaType = 'image';
             else if (html.includes('"media_type":8') || html.includes('carousel_media')) mediaType = 'slideshow';
@@ -840,13 +857,13 @@ async function fetchMetadata(url) {
                 const tm = html.match(/<meta property="og:title" content="([^"]+)"/i) ||
                     html.match(/<meta name="title" content="([^"]+)"/i) ||
                     html.match(/<title>([^<]+)<\/title>/i);
-                if (tm) title = tm[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+                if (tm) title = decodeHtmlEntities(tm[1]);
             }
             if (creator === 'Unknown Creator') {
                 const cm = html.match(/"channelName"\s*:\s*"([^"]+)"/) ||
                     html.match(/<link itemprop="name" content="([^"]+)"/i) ||
                     html.match(/<meta name="author" content="([^"]+)"/i);
-                if (cm) creator = cm[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+                if (cm) creator = decodeHtmlEntities(cm[1]);
             }
             if (!thumbnailUrl) {
                 const th = html.match(/<meta property="og:image" content="([^"]+)"/i) ||
@@ -2433,6 +2450,62 @@ ${spotStdout || ''}`.trim().split(/\r?\n/).filter(Boolean).slice(-4).join(' | ')
                             await interaction.editReply({ content: `❌ File is too large, and failed to generate a download link: \`${err.message}\``, embeds: [], components: [], files: [] });
                         }
                         return;
+                    }
+
+                    const xMatch = (url || '').match(/https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([^\/]+)\/status\/(\d+)/i);
+                    if (xMatch && (attempt >= maxAttempts || String(e.message || '').includes('error.api.content.post.unavailable'))) {
+                        try {
+                            await interaction.editReply({ content: 'Trying Twitter/X fallback (vxtwitter)... <a:loading:1524146146937667784>', embeds: [], components: [] }).catch(() => null);
+                            const vxRes = await axios.get(`https://api.vxtwitter.com/${xMatch[1]}/status/${xMatch[2]}`, { timeout: 15000 });
+                            const mediaUrls = (vxRes.data && Array.isArray(vxRes.data.mediaURLs)) ? vxRes.data.mediaURLs.filter(Boolean) : [];
+                            if (mediaUrls.length === 1) {
+                                const mUrl = mediaUrls[0];
+                                const mExt = (mUrl.split('?')[0].split('.').pop() || 'mp4').toLowerCase();
+                                const fbName = `twitter_${xMatch[2]}.${['mp4', 'jpg', 'jpeg', 'png', 'webp', 'gif'].includes(mExt) ? mExt : 'mp4'}`;
+                                const fbPath = path.join(tempDir, `vx_${Date.now()}_${fbName}`);
+                                const dlRes = await axios.get(mUrl, { responseType: 'stream', timeout: 60000 });
+                                await new Promise((resolve, reject) => {
+                                    const ws = fs.createWriteStream(fbPath);
+                                    dlRes.data.pipe(ws);
+                                    ws.on('finish', resolve);
+                                    ws.on('error', reject);
+                                    dlRes.data.on('error', reject);
+                                });
+                                let uploadPath = fbPath;
+                                let uploadName = fbName;
+                                if (state.type === 'audio' && ['mp4', 'webm', 'mov'].includes(mExt)) {
+                                    const audioFormat = ['mp3', 'ogg', 'wav', 'opus', 'm4a'].includes(state.format) ? state.format : 'mp3';
+                                    uploadName = `twitter_${xMatch[2]}.${audioFormat}`;
+                                    uploadPath = path.join(tempDir, `vx_aud_${Date.now()}_${uploadName}`);
+                                    execFileSync('ffmpeg', ['-y', '-threads', '2', '-i', fbPath, '-vn', '-c:a', audioFormat === 'opus' ? 'libopus' : (audioFormat === 'ogg' ? 'libvorbis' : 'libmp3lame'), '-b:a', `${parseInt(state.audioBitrate, 10) || 160}k`, uploadPath], { timeout: 60000, stdio: 'ignore' });
+                                    tryUnlink(fbPath);
+                                }
+                                const actualSize = fs.statSync(uploadPath).size;
+                                if (actualSize > 100 * 1024 * 1024) {
+                                    await interaction.editReply({
+                                        content: `⚠️ **File is too large for Discord (${(actualSize / 1048576).toFixed(1)} MB > 100 MB)**\nDownload directly:`,
+                                        embeds: [],
+                                        components: [new ActionRowBuilder().addComponents(new ButtonBuilder().setLabel('Download File').setStyle(ButtonStyle.Link).setURL(mUrl))],
+                                        files: []
+                                    });
+                                } else {
+                                    await interaction.editReply({
+                                        content: `📄 \`${uploadName}\``,
+                                        embeds: [],
+                                        files: [new AttachmentBuilder(uploadPath, { name: uploadName })],
+                                        components: []
+                                    });
+                                }
+                                tryUnlink(uploadPath);
+                                return;
+                            } else if (mediaUrls.length > 1) {
+                                const picker = mediaUrls.map(u => ({ url: u, type: u.includes('video.twimg.com') ? 'video' : 'photo' }));
+                                await handleBatchDownload(0, null, picker, null, isAudio, state, metadata, interaction, tempDir);
+                                return;
+                            }
+                        } catch (vxErr) {
+                            console.error('vxtwitter fallback failed:', vxErr.message);
+                        }
                     }
 
                     if (attempt >= maxAttempts) {

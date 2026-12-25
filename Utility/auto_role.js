@@ -1,5 +1,3 @@
-
-
 module.exports = function startAutoRoleAssigner(client) {
     const TargetGuildId = '1426166275440382055';
     const TargetRoleId = '1426168230820712508';
@@ -12,7 +10,6 @@ module.exports = function startAutoRoleAssigner(client) {
         ? clientIntents.has(IntentsBitField.Flags.GuildMembers)
         : (clientIntents & IntentsBitField.Flags.GuildMembers)));
     let listenerAvailable = hasGuildMemberIntent;
-
 
     async function tryAssignRoleToMember(member, reason = 'auto-role assign') {
         try {

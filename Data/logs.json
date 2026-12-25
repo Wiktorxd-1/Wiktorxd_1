@@ -1,0 +1,436 @@
+[
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": null,
+    "message": "hi",
+    "time": "2026-11-29T14:01:59.131Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": null,
+    "message": "hi",
+    "time": "2026-11-29T14:04:20.058Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": null,
+    "message": "meow",
+    "time": "2026-11-29T22:57:53.508Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": null,
+    "message": "Hi",
+    "time": "2026-11-30T07:00:06.767Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": {
+      "id": "1447703850776789053",
+      "name": "hdidden"
+    },
+    "message": "aHlwb2NyaXN5Lg==",
+    "time": "2026-12-02T22:09:13.356Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": {
+      "id": "1447703850776789053",
+      "name": "hdidden"
+    },
+    "message": "U1hRbmN5Qm1kVzV1ZVNCb2IzY2dhU0IzWVhNZ2MzVndjRzl6WldRZ2RHOGdMaTR1SUdwMWMzUWdkRzhnWW1VZ2JHOXVaV3g1SUdGdWVYZGhlU0E9",
+    "time": "2026-12-02T22:32:59.207Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "hi",
+    "time": "2026-12-06T18:19:23.387Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "am i missing something",
+    "time": "2026-12-06T18:19:37.977Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "cums everywhere",
+    "time": "2026-12-06T18:19:58.067Z"
+  },
+  {
+    "commandName": "ban",
+    "status": "success",
+    "user": {
+      "tag": "rak66777",
+      "id": "1513654109507682335"
+    },
+    "moderator": {
+      "tag": "1.ati",
+      "id": "1304146017310081025"
+    },
+    "reason": "wypierdalaj i nie wracaj",
+    "duration": "permanent",
+    "guild": "1165275342089506897",
+    "time": "2026-12-09T14:47:38.482Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1414187163460829285",
+      "tag": "luanluanz"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": "i love weirdcore dreamcore cute core older brother core y2k retro frutiger aero yams at 6 o clock",
+    "time": "2026-12-13T17:12:12.662Z",
+    "attachment": "https://cdn.discordapp.com/ephemeral-attachments/1474892644479144130/1581720389413904578/v12044gd0000dbshp07og65r1i8g666g.mov?ex=6b202367&is=6b1ed1e7&hm=f61311a13c15f8d8d7712f4255de0dcd3c91823487bcf44999baf5dcba406cae&"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "i agree",
+    "time": "2026-12-13T20:53:09.441Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": null,
+    "message": "meows",
+    "time": "2026-12-14T12:48:34.593Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1414187163460829285",
+      "tag": "luanluanz"
+    },
+    "channel": {
+      "id": "1553093166675005440",
+      "name": "✦︵🧇︵vents∿𖦹"
+    },
+    "message": "i pee and it burns 😢",
+    "time": "2026-12-18T14:13:35.513Z"
+  },
+  {
+    "commandName": "unban",
+    "status": "success",
+    "user": {
+      "id": "356268235697553409",
+      "tag": ".fmbot#8173"
+    },
+    "moderator": {
+      "tag": "wiktorxd_1",
+      "id": "697047593334603837"
+    },
+    "reason": "No reason provided",
+    "guild": "1426166275440382055",
+    "time": "2026-12-21T20:30:39.361Z"
+  },
+  {
+    "commandName": "mute",
+    "status": "error",
+    "error": "DiscordAPIError[50013]: Missing Permissions",
+    "moderator": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "user": {
+      "tag": "guynamedketchup",
+      "id": "1465746381196234815"
+    },
+    "guild": "1426166275440382055",
+    "time": "2026-12-21T21:01:03.440Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "at least im safe here",
+    "time": "2026-12-22T15:06:35.567Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "this bot is my spirit",
+    "time": "2026-12-22T15:06:48.471Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "this is my new vessel",
+    "time": "2026-12-22T15:07:02.555Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "ITS SUPPOSED TO BE A REF TO THAT",
+    "time": "2026-12-22T15:07:24.263Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "new vessel ez",
+    "time": "2026-12-22T15:09:22.868Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "this ruins everything",
+    "time": "2026-12-22T15:10:22.218Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": "I’ll just use this",
+    "time": "2026-12-22T19:36:58.030Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": "ex",
+    "time": "2026-12-22T19:37:02.969Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": "ez",
+    "time": "2026-12-22T19:37:08.771Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": null,
+    "message": "me 15",
+    "time": "2026-12-22T21:04:54.526Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "error",
+    "by": {
+      "id": "1414187163460829285",
+      "tag": "luanluanz"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": ": straight\nmom: straight\nbrother: straight\nsister: straight🥰\nme: Heterosexual, Gay, Lesbian, Bisexual, Pansexual, Asexual, Demisexual, Polysexual, Omnisexual, Allosexual, Androsexual, Gynesexual, Queer, Bicurious, Graysexual, Fraysexual, Reciprosexual, Abrosexual, Acesexual, Apothisexual, Cupiosexual, Aegosexual, Lithosexual, Placisexual, Autosexual, Ceterosexual, Skoliosexual, Toric, Trixic, Neptunic, Uranic, Sapphic, Achillean, Pomosexual, Monosexual, Multisexual, Aceflux, Heteroflexible, Homoflexible, Biflexible, Sapiosexual, Spectrasexual, Diamoric, Enbian, Viramoric, Feminamoric, Masexual, Womasexual, Akoisexual, Quoisexual, Novosexual, Requisexual, Idemsexual, Myrsexual, Proquussexual, Iamvanosexual, Adexsexual, Bellussexual, Fictosexual, Merosexual, Nebulasexual, Nocisma, Omni-ace, Pan-ace, Bi-ace, Queerplatonic, Rosesexual, Spikesexual, Veldian, Vincian, Cinthean, Turian, Finsexual, Minsexual, Ninsexual, Linsexual, Aroace, Aromantic, Demiromantic, Grayromantic, Lithromantic, Recipromantic, Frayromantic, Cupioromantic, Aegoromantic, Quoiromantic, Bellusromantic, Nebularomantic, Idemromantic, Alterous, Sensual, Aesthetic, Platonic, Orchidsxual, Pseudosexual, Raysexual, Ace-jump, Ace-spike, Burstsexual, Caedsexual, Cogitarisexual, Darcsexual, Erassexual, Expecsexual, Fluxsexual, Gaze-sexual, Hypersexual, Hyposexual, Inactsexual, Kalossexual, Limerence-sexual, Nomasexual, Pomo-ace, Placiosexual, Proculsexual, Quaromantic, Romasexual, Semisexual, Solosexual, Vexsexual, Wariasexual, Xeno-sexual, Yandere-sexual, Zoosexual-no-wait-not-that-one, Pepsi-sexual, Dr-Pepper-sexual, Wi-Fi-router-sexual, I’m a boy, a girl, non-binary, agender, bigender, pangender, genderfluid, demiboy, demigirl, xenogender, an alien, a cat, bread, a chair, a pack of cigarettes, a 2004 Honda Civic, a half-eaten burrito, a software update, three raccoons in a trench coat… anyway, I’m looking for people who are Heterosexual, Gay, Lesbian, Bisexual, Pansexual, Asexual, Demisexual, Polysexual, Omnisexual, Allosexual, Androsexual, Gynesexual, Queer, Bicurious, Graysexual, Fraysexual, Reciprosexual, Abrosexual, Acesexual, Apothisexual, Cupiosexual, Aegosexual, Lithosexual, Placisexual, Autosexual, Ceterosexual, Skoliosexual, Toric, Trixic, Neptunic, Uranic, Sapphic, Achillean, Pomosexual, Monosexual, Multisexual, Aceflux, Heteroflexible, Homoflexible, Biflexible, Sapiosexual, Spectrasexual, Diamoric, Enbian, Viramoric, Feminamoric, Masexual, Womasexual, Akoisexual, Quoisexual, Novosexual, Requisexual, Idemsexual, Myrsexual, Proquussexual, Iamvanosexual, Adexsexual, Bellussexual, Fictosexual, Merosexual, Nebulasexual, Nocisma, Omni-ace, Pan-ace, Bi-ace, Queerplatonic, Rosesexual, Spikesexual, Veldian, Vincian, Cinthean, Turian, Finsexual, Minsexual, Ninsexual, Linsexual, Aroace, Aromantic, Demiromantic, Grayromantic, Lithromantic, Recipromantic, Frayromantic, Cupioromantic, Aegoromantic, Quoiromantic, Bellusromantic, Nebularomantic, Idemromantic, Alterous, Orchidsexual, Pseudosexual, Raysexual, Ace-jump, Ace-spike, Burstsexual, Caedsexual, Cogitarisexual, Darcsexual, Erassexual, Expecsexual, Fluxsexual, Kalossexual, Nomasexual, Placiosexual, Proculsexual, Romasexual, Semisexual, Solosexual, Vexsexual, Wariasexual, Pepsi-sexual, Sprite-cranberry-sexual, and Coca-sexual.",
+    "error": "DiscordAPIError[50035]: Invalid Form Body\ncontent[BASE_TYPE_MAX_LENGTH]: Must be 2000 or fewer in length.",
+    "time": "2026-12-23T19:43:32.237Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "error",
+    "by": {
+      "id": "1414187163460829285",
+      "tag": "luanluanz"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": ": straight\nmom: straight\nbrother: straight\nsister: straight🥰\nme: Heterosexual, Gay, Lesbian, Bisexual, Pansexual, Asexual, Demisexual, Polysexual, Omnisexual, Allosexual, Androsexual, Gynesexual, Queer, Bicurious, Graysexual, Fraysexual, Reciprosexual, Abrosexual, Acesexual, Apothisexual, Cupiosexual, Aegosexual, Lithosexual, Placisexual, Autosexual, Ceterosexual, Skoliosexual, Toric, Trixic, Neptunic, Uranic, Sapphic, Achillean, Pomosexual, Monosexual, Multisexual, Aceflux, Heteroflexible, Homoflexible, Biflexible, Sapiosexual, Spectrasexual, Diamoric, Enbian, Viramoric, Feminamoric, Masexual, Womasexual, Akoisexual, Quoisexual, Novosexual, Requisexual, Idemsexual, Myrsexual, Proquussexual, Iamvanosexual, Adexsexual, Bellussexual, Fictosexual, Merosexual, Nebulasexual, Nocisma, Omni-ace, Pan-ace, Bi-ace, Queerplatonic, Rosesexual, Spikesexual, Veldian, Vincian, Cinthean, Turian, Finsexual, Minsexual, Ninsexual, Linsexual, Aroace, Aromantic, Demiromantic, Grayromantic, Lithromantic, Recipromantic, Frayromantic, Cupioromantic, Aegoromantic, Quoiromantic, Bellusromantic, Nebularomantic, Idemromantic, Alterous, Sensual, Aesthetic, Platonic, Orchidsxual, Pseudosexual, Raysexual, Ace-jump, Ace-spike, Burstsexual, Caedsexual, Cogitarisexual, Darcsexual, Erassexual, Expecsexual, Fluxsexual, Gaze-sexual, Hypersexual, Hyposexual, Inactsexual, Kalossexual, Limerence-sexual, Nomasexual, Pomo-ace, Placiosexual, Proculsexual, Quaromantic, Romasexual, Semisexual, Solosexual, Vexsexual, Wariasexual, Xeno-sexual, Yandere-sexual, Zoosexual-no-wait-not-that-one, Pepsi-sexual, Dr-Pepper-sexual, Wi-Fi-router-sexual, I’m a boy, a girl, non-binary, agender, bigender, pangender, genderfluid, demiboy, demigirl, xenogender, an alien, a cat, bread, a chair, a pack of cigarettes, a 2004 Honda Civic, a half-eaten burrito, a software update, three raccoons in a trench coat… anyway, I’m looking for people who are Heterosexual, Gay, Lesbian, Bisexual, Pansexual, Asexual, Demisexual, Polysexual, Omnisexual, Allosexual, Androsexual, Gynesexual, Queer, Bicurious, Graysexual, Fraysexual, Reciprosexual, Abrosexual, Acesexual, Apothisexual, Cupiosexual, Aegosexual, Lithosexual, Placisexual, Autosexual, Ceterosexual, Skoliosexual, Toric, Trixic, Neptunic, Uranic, Sapphic, Achillean, Pomosexual, Monosexual, Multisexual, Aceflux, Heteroflexible, Homoflexible, Biflexible, Sapiosexual, Spectrasexual, Diamoric, Enbian, Viramoric, Feminamoric, Masexual, Womasexual, Akoisexual, Quoisexual, Novosexual, Requisexual, Idemsexual, Myrsexual, Proquussexual, Iamvanosexual, Adexsexual, Bellussexual, Fictosexual, Merosexual, Nebulasexual, Nocisma, Omni-ace, Pan-ace, Bi-ace, Queerplatonic, Rosesexual, Spikesexual, Veldian, Vincian, Cinthean, Turian, Finsexual, Minsexual, Ninsexual, Linsexual, Aroace, Aromantic, Demiromantic, Grayromantic, Lithromantic, Recipromantic, Frayromantic, Cupioromantic, Aegoromantic, Quoiromantic, Bellusromantic, Nebularomantic, Idemromantic, Alterous, Orchidsexual, Pseudosexual, Raysexual, Ace-jump, Ace-spike, Burstsexual, Caedsexual, Cogitarisexual, Darcsexual, Erassexual, Expecsexual, Fluxsexual, Kalossexual, Nomasexual, Placiosexual, Proculsexual, Romasexual, Semisexual, Solosexual, Vexsexual, Wariasexual, Pepsi-sexual, Sprite-cranberry-sexual, and Coca-sexual.",
+    "error": "DiscordAPIError[50035]: Invalid Form Body\ncontent[BASE_TYPE_MAX_LENGTH]: Must be 2000 or fewer in length.",
+    "time": "2026-12-23T19:43:43.865Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1414187163460829285",
+      "tag": "luanluanz"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": "ㅤ",
+    "time": "2026-12-23T23:56:53.474Z",
+    "attachment": "https://cdn.discordapp.com/ephemeral-attachments/1474892644479144130/1585446087500501064/export_1798070079779.mov?ex=6b2db13b&is=6b2c5fbb&hm=844522ef248bcc2453dd9ed10ed1b61c35b5b36bc2c86fb3ac0c8fbdca8beb34&"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1051938084507365397",
+      "tag": "tragicness."
+    },
+    "channel": null,
+    "message": "hehe",
+    "time": "2026-12-23T23:56:56.629Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1414187163460829285",
+      "tag": "luanluanz"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": "my rival",
+    "time": "2026-12-24T08:21:41.864Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "1414187163460829285",
+      "tag": "luanluanz"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": "You got me suicidal.",
+    "time": "2026-12-24T08:22:09.450Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "success",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": {
+      "id": "1426249228279349319",
+      "name": "🍪﹒✽﹒general，✢"
+    },
+    "message": "Your rage",
+    "time": "2026-12-24T08:33:49.628Z"
+  },
+  {
+    "commandName": "yap",
+    "status": "error",
+    "by": {
+      "id": "697047593334603837",
+      "tag": "wiktorxd_1"
+    },
+    "channel": {
+      "id": "1295557217277317140",
+      "name": "📣｜announcements"
+    },
+    "message": "ye gang",
+    "error": "DiscordAPIError[50013]: Missing Permissions",
+    "time": "2026-12-25T10:55:21.222Z"
+  }
+]

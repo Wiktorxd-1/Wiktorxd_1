@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
 const axios = require('axios');
-const secretsModule = require('./secrets'); 
+const secretsModule = require('./secrets');
 
 module.exports = function(client) {
     client.on('guildMemberUpdate', async (oldMember, newMember) => {

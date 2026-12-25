@@ -1029,11 +1029,11 @@ module.exports.searchSecretsDB = async function(discordId, robloxUsername) {
     } else {
         return [];
     }
-    
+
     try {
         const [rows] = await pool.query(query, params);
         const nameToImage = new Map();
-        
+
         for (let row of rows) {
             if (row.timestamp) {
                 row.timestamp = new Date(row.timestamp).toISOString().replace(/\.\d{3}Z$/, '');

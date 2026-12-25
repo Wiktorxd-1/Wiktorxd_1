@@ -66,7 +66,7 @@ const perksData = [
 
 function generatePerkEmbed(dayIndex, isToday = true) {
     const perk = perksData[dayIndex];
-    const description = isToday 
+    const description = isToday
         ? `Today is **${perk.day} - ${perk.name}**, and these perks are active:`
         : `Perks for **${perk.day} - ${perk.name}**:`;
 
@@ -184,7 +184,7 @@ async function handleDailyPerkInteraction(interaction) {
         const dayIndex = parseInt(selectedValue.split('_')[2]);
         if (!isNaN(dayIndex) && dayIndex >= 0 && dayIndex < perksData.length) {
             const embed = generatePerkEmbed(dayIndex, false);
-            await interaction.reply({ embeds: [embed], flags: 64 }); 
+            await interaction.reply({ embeds: [embed], flags: 64 });
         }
     } catch (error) {
         console.error('Error handling daily perk selection:', error);

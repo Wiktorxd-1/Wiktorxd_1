@@ -123,13 +123,11 @@ async function sendReminder(client, reminder) {
         .setColor('#FBE7BD')
         .setFooter({ text: footerText });
 
-
     if (reminder.attachment && reminder.attachment.url) {
         embed.setImage(reminder.attachment.url);
     } else if (reminder.image) {
         embed.setImage(reminder.image);
     }
-
 
     let files = [];
     if (reminder.attachment && reminder.attachment.url && reminder.attachment.name) {
@@ -208,7 +206,6 @@ function buildReminderEmbed(reminder) {
     }
     return embed;
 }
-
 
 function timeAgo(from, to) {
     const diff = to - from;

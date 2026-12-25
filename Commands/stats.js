@@ -21,8 +21,8 @@ function formatBytes(bytes) {
 
 function readCgroupMemoryLimit() {
   const candidates = [
-    '/sys/fs/cgroup/memory/memory.limit_in_bytes', 
-    '/sys/fs/cgroup/memory.max',                    
+    '/sys/fs/cgroup/memory/memory.limit_in_bytes',
+    '/sys/fs/cgroup/memory.max',
   ];
   for (const p of candidates) {
     try {
@@ -60,7 +60,7 @@ async function getDiskUsage() {
       if (err || !stdout) return resolve({ used: 'N/A', size: 'N/A', usePerc: 'N/A' });
       const lines = stdout.trim().split('\n');
       if (lines.length < 2) return resolve({ used: 'N/A', size: 'N/A', usePerc: 'N/A' });
-      const parts = lines[1].trim().split(/\s+/); 
+      const parts = lines[1].trim().split(/\s+/);
       const size = parts[1] || 'N/A';
       const used = parts[2] || 'N/A';
       const usePerc = parts[4] || 'N/A';
