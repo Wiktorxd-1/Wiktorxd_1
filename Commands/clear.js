@@ -166,15 +166,21 @@ module.exports = {
         let lastMessageId = interactionOrMessage.id;
         const fourteenDaysInMs = 1209600000;
         let processedMsgIds = new Set();
+        const MAX_SCAN = 2000;
+        let scannedCount = 0;
         try {
             let done = false;
-            while (!done && messagesDeletedCount < amountToClear) {
+            while (!done && messagesDeletedCount < amountToClear && scannedCount < MAX_SCAN) {
                 const fetchedMessages = await channel.messages.fetch({
                     limit: 100,
                     before: lastMessageId
                 });
                 if (fetchedMessages.size === 0) break;
+                scannedCount += fetchedMessages.size;
                 lastMessageId = fetchedMessages.last().id;
+                if (!isPrefixCommand && scannedCount % 300 === 0) {
+                    await interactionOrMessage.editReply({ content: `Scanning... checked ${scannedCount}/${MAX_SCAN} messages, deleted ${messagesDeletedCount}.` }).catch(() => {});
+                }
 
                 let batchToDelete = [];
                 let batchToDeleteOld = [];
@@ -292,7 +298,7 @@ module.exports = {
                     }
                 }, 10000);
             } else {
-                await interactionOrMessage.followUp({ content: confirmationContent, flags: 64 });
+                await interactionOrMessage.editReply({ content: confirmationContent });
             }
 
         } catch (error) {
@@ -312,7 +318,7 @@ module.exports = {
                     }
                 }, 30000);
             } else {
-                await interactionOrMessage.followUp({ content: errorMessageContent, flags: 64 });
+                await interactionOrMessage.editReply({ content: errorMessageContent });
             }
         }
     },
