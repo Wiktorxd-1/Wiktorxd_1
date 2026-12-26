@@ -84,40 +84,26 @@ function formatNumber(num) {
 
 async function fetchDirectRate(from, to) {
     try {
-        const url = `https://www.google.com/finance/quote/${encodeURIComponent(from)}-${encodeURIComponent(to)}`;
-        const res = await axios.get(url, {
-            headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-                'Accept-Language': 'en-US,en;q=0.9'
-            },
+        const res = await axios.get(`https://api.coinbase.com/v2/exchange-rates?currency=${encodeURIComponent(from)}`, {
             httpsAgent,
             timeout: 6000,
             validateStatus: status => status === 200
         });
+        const rate = Number(res.data?.data?.rates?.[to.toUpperCase()]);
+        if (Number.isFinite(rate) && rate > 0) return rate;
+    } catch {}
 
-        const escapedFrom = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const escapedTo = to.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try {
+        const res = await axios.get(`https://open.er-api.com/v6/latest/${encodeURIComponent(from)}`, {
+            httpsAgent,
+            timeout: 6000,
+            validateStatus: status => status === 200
+        });
+        const rate = Number(res.data?.rates?.[to.toUpperCase()]);
+        if (Number.isFinite(rate) && rate > 0) return rate;
+    } catch {}
 
-        const regex1 = new RegExp(`"(?:[^"]*?\\()?${escapedFrom}\\s*\\/\\s*${escapedTo}\\)?",\\s*\\d+,\\s*null,\\s*\\[([0-9.]+)`, 'i');
-        const match1 = res.data.match(regex1);
-        if (match1 && !isNaN(Number(match1[1]))) return Number(match1[1]);
-
-        const regex2 = new RegExp(`"${escapedFrom}-${escapedTo}","[^"]+",\\s*([0-9.]+)`, 'i');
-        const match2 = res.data.match(regex2);
-        if (match2 && !isNaN(Number(match2[1]))) return Number(match2[1]);
-
-        const regex3 = new RegExp(`\\[\\s*([0-9.]+)\\s*,[^,\\]]*,[^,\\]]*,\\d+,\\d+,\\d+\\s*\\][^\\]]*?"${escapedFrom}-${escapedTo}"`, 'i');
-        const match3 = res.data.match(regex3);
-        if (match3 && !isNaN(Number(match3[1]))) return Number(match3[1]);
-
-        const regex4 = new RegExp(`data-last-price="([0-9.]+)"`, 'i');
-        const match4 = res.data.match(regex4);
-        if (match4 && !isNaN(Number(match4[1]))) return Number(match4[1]);
-
-        return null;
-    } catch {
-        return null;
-    }
+    return null;
 }
 
 async function fetchExchangeRate(from, to) {
